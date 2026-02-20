@@ -1,36 +1,35 @@
 # Localhost Monitor
 
-Native macOS menu bar utility to inspect and control local development servers.
+`Localhost Monitor` is a native macOS menu bar app for developers running multiple local projects.
+It shows your localhost app servers and AI CLI processes in one grouped view, so you can quickly see what is running and kill what you do not need.
 
-## What It Does
+## Features
 
-- Lists active localhost TCP listeners (`127.0.0.1`, `::1`, `localhost`, wildcard bindings).
-- Shows process name, pid, command, and working directory (when available).
-- Provides one-click `Open in Browser`.
-- Provides one-click `Kill` (graceful `SIGTERM`, fallback to `SIGKILL`).
-- Provides `Kill All` for all listed processes.
-- Shows running AI tool instances for `codex`, `claude`, `gemini`, and `opencode` with pid, command, executable path, and launch location.
+- Detects localhost dev servers (`npm`, `pnpm`, `yarn`, `bun`, common dev server commands).
+- Detects running AI processes for `codex`, `claude`, `gemini`, and `opencode`.
+- Groups processes by project/app directory.
+- Prioritizes groups with localhost servers before AI-only groups.
+- Lets you open localhost servers in the browser.
+- Lets you kill individual processes with graceful `SIGTERM` then `SIGKILL` fallback.
 
 ## Requirements
 
 - macOS (SwiftUI menu bar app; tested through SwiftPM build flow)
 - Xcode Command Line Tools / Swift toolchain
 
-## Run
+## Quick Start
 
 ```bash
 swift run
 ```
 
-## Build Standalone App Bundle
+Build a standalone app bundle:
 
 ```bash
 ./scripts/build-app-bundle.sh
 ```
 
-This creates:
-
-`dist/LocalhostMonitor.app`
+Output: `dist/LocalhostMonitor.app`
 
 ## Test
 
@@ -40,8 +39,8 @@ swift test
 
 ## Notes
 
-- Process discovery uses `lsof` and `ps`.
-- Killing processes only works when the current user has permission to signal those pids.
+- Process discovery is local and uses `lsof`/`ps`.
+- Process kill only works for processes your macOS user can signal.
 
 ## Privacy
 
