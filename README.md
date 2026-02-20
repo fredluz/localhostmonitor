@@ -42,3 +42,10 @@ swift test
 
 - Process discovery uses `lsof` and `ps`.
 - Killing processes only works when the current user has permission to signal those pids.
+
+## Privacy
+
+- No logs are written by this app.
+- No screenshots are taken by this app.
+- No telemetry/analytics are sent by this app.
+- No network calls are made by this app.
